@@ -1,0 +1,35 @@
+# LLM Security Gateway - Configuration File
+# All thresholds and weights are configurable here
+
+thresholds:
+  rule_score_block: 0.6        # Rule-based score above this → contributes to block
+  semantic_score_block: 0.65   # Semantic score above this → contributes to block
+  final_risk_block: 0.55   # Final risk above this → BLOCK
+  final_risk_mask: 0.2         # Final risk above this (but below block) → MASK
+
+weights:
+  pii_weight: 0.15             # Added to final_risk if PII is detected
+  secret_weight: 0.20          # Added to final_risk if API key / password detected
+  multilingual_boost: 0.05     # Small boost if non-English attack detected
+
+# Supported languages for detection
+languages:
+  supported: ["en", "ur", "ko"]
+  default: "en"
+
+# Presidio settings
+presidio:
+  min_confidence: 0.6
+  context_boost: 0.15          # Confidence boost when context word found nearby
+
+# Semantic detector settings
+semantic:
+  model: "tfidf_logreg"        # Options: tfidf_logreg
+  max_features: 5000
+  min_train_samples: 10        # Minimum samples before ML kicks in (fallback to rules otherwise)
+
+# Logging
+logging:
+  enabled: true
+  log_file: "audit_log.jsonl"
+  log_latency: true
