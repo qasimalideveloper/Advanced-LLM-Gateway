@@ -2,8 +2,8 @@
 
 A robust pre-model security gateway that protects an LLM application by detecting prompt injection, jailbreak attempts, PII leakage, and multilingual attacks — then returning an auditable **Allow / Mask / Block** decision.
 
-**Student:** [Your Name]  
-**Reg No:** [Your Reg No]  
+**Student:** Qasim Ali
+**Reg No:** FA24-BCS-083  
 **Instructor:** Tooba Tehreem  
 **Course:** Artificial Intelligence (CSC 262)
 
